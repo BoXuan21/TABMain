@@ -123,10 +123,6 @@ export const VIDEOS = [
   { id: "h6Brw36Zi38", title: "BodyweightDay Show" },
 ];
 
-// true  = Instagram posts are shown right away (data goes to Meta on page load).
-// false = posts load only after a click (strictest GDPR option).
-export const INSTAGRAM_AUTOLOAD = true;
-
 // Instagram: paste post/reel links here, NEWEST FIRST.
 // The first one is shown large as the main post, the next three below it.
 // (In Instagram: post → "…" → "Link kopieren".)

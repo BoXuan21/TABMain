@@ -1,5 +1,6 @@
 import Link from "../components/Link.jsx";
-import { CONTACT, INSTAGRAM_AUTOLOAD } from "../data.js";
+import { CONTACT } from "../data.js";
+import { openConsent } from "../consent.js";
 import { CLUB } from "./Impressum.jsx";
 
 const mail = <a href={`mailto:${CONTACT.office}`}>{CONTACT.office}</a>;
@@ -40,10 +41,11 @@ export default function Datenschutz() {
           auf unserem eigenen Server; beim Seitenaufruf werden dafür keine Daten an Dritte (z. B. Google) übertragen.
         </p>
         <p>
-          Im Speicher deines Browsers legen wir zwei kleine Einträge ohne personenbezogene Daten ab: dass die
-          Logo-Animation in dieser Sitzung schon lief (<code>tab-intro</code>, gelöscht beim Schließen des Browsers) und
-          welchen Event-Hinweis du geschlossen hast (<code>tab-event-seen</code>). Beides bleibt auf deinem Gerät und wird
-          nicht an uns übertragen. Du kannst es jederzeit in den Browser-Einstellungen löschen.
+          Im Speicher deines Browsers legen wir drei kleine Einträge ohne personenbezogene Daten ab: dass die
+          Logo-Animation in dieser Sitzung schon lief (<code>tab-intro</code>, gelöscht beim Schließen des Browsers),
+          welchen Event-Hinweis du geschlossen hast (<code>tab-event-seen</code>) und ob du Instagram-Inhalte erlaubt
+          hast (<code>tab-consent</code>, bis du die Auswahl änderst). Alles bleibt auf deinem Gerät und wird nicht an uns
+          übertragen. Du kannst es jederzeit in den Browser-Einstellungen löschen.
         </p>
 
         <h2>Kontakt und Anfrageformulare</h2>
@@ -65,31 +67,26 @@ export default function Datenschutz() {
         </p>
 
         <h2>Videos und Instagram</h2>
-        {INSTAGRAM_AUTOLOAD ? (
-          <>
-            <p>
-              Auf der Startseite binden wir Beiträge unseres Instagram-Kontos ein. Beim Aufruf der Seite werden dafür
-              Inhalte direkt von Instagram (Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Irland)
-              geladen. Dabei werden Daten wie deine IP-Adresse an Meta übertragen und gegebenenfalls Cookies gesetzt;
-              Meta kann Daten auch in die USA übermitteln. Weitere Informationen:{" "}
-              <a href="https://privacycenter.instagram.com/policy" rel="noopener">Datenschutzrichtlinie von Instagram</a>.
-            </p>
-            <p>
-              YouTube-Videos werden erst geladen, wenn du sie anklickst (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Bis
-              dahin zeigen wir nur ein Vorschaubild von unserem eigenen Server. Nach dem Klick werden Daten wie deine
-              IP-Adresse an YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) übertragen;
-              wir nutzen dafür den erweiterten Datenschutzmodus (youtube-nocookie.com).
-            </p>
-          </>
-        ) : (
-          <p>
-            Auf der Startseite zeigen wir Videos von YouTube und Beiträge von Instagram. Sie werden erst geladen, wenn du
-            sie anklickst (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Bis dahin werden keine Daten an die Anbieter
-            übertragen; die Vorschaubilder liegen auf unserem eigenen Server. Nach dem Klick werden Daten wie deine
-            IP-Adresse an YouTube (Google Ireland Limited, über youtube-nocookie.com) bzw. Instagram (Meta Platforms
-            Ireland Limited) übertragen. Es gelten deren Datenschutzbestimmungen.
-          </p>
-        )}
+        <p>
+          Auf der Startseite binden wir Beiträge unseres Instagram-Kontos ein, auch bei angekündigten Events. Sie werden
+          nur geladen, wenn du zustimmst: im Hinweis beim ersten Besuch oder mit „Instagram laden“ bei einem Beitrag
+          (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021). Bis dahin werden keine Daten an Instagram
+          übertragen. Nach deiner Zustimmung lädt dein Browser Inhalte direkt von Instagram (Meta Platforms Ireland
+          Limited, 4 Grand Canal Square, Dublin 2, Irland). Dabei werden Daten wie deine IP-Adresse an Meta übertragen
+          und gegebenenfalls Cookies gesetzt; Meta kann Daten auch in die USA übermitteln. Weitere Informationen:{" "}
+          <a href="https://privacycenter.instagram.com/policy" rel="noopener">Datenschutzrichtlinie von Instagram</a>.
+        </p>
+        <p>
+          Deine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen:{" "}
+          <button className="linklike" type="button" onClick={openConsent}>Datenschutz-Einstellungen öffnen</button>{" "}
+          (auch unten auf jeder Seite).
+        </p>
+        <p>
+          YouTube-Videos werden erst geladen, wenn du sie anklickst (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Bis
+          dahin zeigen wir nur ein Vorschaubild von unserem eigenen Server. Nach dem Klick werden Daten wie deine
+          IP-Adresse an YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) übertragen;
+          wir nutzen dafür den erweiterten Datenschutzmodus (youtube-nocookie.com).
+        </p>
 
         <h2>Links zu anderen Diensten</h2>
         <p>

@@ -337,6 +337,12 @@ strong { font-weight: 600; }
 .legal p { color: #d9d9d9; }
 .legal .draft { border: 1px dashed var(--fg); padding: 0.9rem 1.1rem; color: var(--fg); }
 .legal code { font: 0.9em/1 ui-monospace, Consolas, monospace; background: rgba(255,255,255,.1); padding: 0.1em 0.35em; }
+.notfound { min-height: 70vh; }
+.notfound .label { color: var(--muted); }
+.notfound h1 { margin-top: 0.5rem; }
+.notfound__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.5rem 0 2.5rem; padding: 0; font: 700 1.1rem/1.2 var(--cond); text-transform: uppercase; letter-spacing: 0.04em; }
+.notfound__links a { color: var(--fg); }
+.notfound .btn { margin-top: 2.25rem; }
 .legal__more { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
 .muted-inline { font: 500 0.8em/1 var(--body); letter-spacing: 0; text-transform: none; opacity: 0.7; }
@@ -368,6 +374,23 @@ strong { font-weight: 600; }
 }
 .events__empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; border-top: 1px solid var(--fg); padding-top: 1.5rem; }
 .events__empty p { margin: 0; max-width: 52ch; font-size: 1.1rem; }
+
+/* Privacy question, bottom right (bottom on phones) */
+.consent {
+  position: fixed; right: var(--gutter); bottom: var(--gutter); z-index: 70; width: min(420px, calc(100vw - 2 * var(--gutter)));
+  display: grid; gap: 0.6rem; padding: 1.1rem 1.25rem 1.25rem; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  opacity: 0; transform: translateY(16px); visibility: hidden;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2, .7, .2, 1), visibility 0s .45s;
+}
+.consent.is-shown { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.consent p { margin: 0; font-size: 0.95rem; }
+.consent a { color: inherit; }
+.consent__now { color: var(--muted); }
+.consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.3rem; }
+.consent__actions .btn { justify-content: center; }
+.light .post__logo { filter: invert(1); }
+.post__note { display: block; margin-top: 0.75rem; color: var(--muted); font-size: 0.75rem; line-height: 1.35; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
 /* Event hint, bottom left */
 .toast {

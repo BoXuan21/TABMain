@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { INSTAGRAM, INSTAGRAM_AUTOLOAD, SOCIAL, VIDEOS } from "../data.js";
+import { INSTAGRAM, SOCIAL, VIDEOS } from "../data.js";
 import Post, { parsePost } from "../components/InstaPost.jsx";
+import { openConsent } from "../consent.js";
 
 const ig = SOCIAL.find((s) => s.label === "Instagram").href;
 const yt = SOCIAL.find((s) => s.label === "YouTube").href;
@@ -59,9 +60,9 @@ export default function Media() {
               <p>Unser neuester Beitrag auf @team_alpha_bar. Was gerade bei uns los ist, siehst du zuerst auf Instagram.</p>
               <a className="btn" href={ig} rel="noopener">@team_alpha_bar folgen</a>
               <p className="media__fine">
-                {INSTAGRAM_AUTOLOAD
-                  ? "Instagram-Beiträge werden direkt von Instagram (Meta) geladen. YouTube-Videos werden erst beim Abspielen geladen."
-                  : "Videos und Beiträge werden erst geladen, wenn du sie anklickst. Dabei werden Daten an YouTube (Google) bzw. Instagram (Meta) übertragen."}
+                Instagram-Beiträge werden erst nach deiner Zustimmung von Instagram (Meta) geladen, YouTube-Videos erst
+                beim Abspielen.{" "}
+                <button className="linklike" type="button" onClick={openConsent}>Einstellungen ändern</button>
               </p>
             </div>
           </div>

@@ -5,7 +5,9 @@ import { RouterContext } from "./components/Link.jsx";
 import Home from "./pages/Home.jsx";
 import Impressum from "./pages/Impressum.jsx";
 import Datenschutz from "./pages/Datenschutz.jsx";
+import NotFound from "./pages/NotFound.jsx";
 import EventToast from "./components/EventToast.jsx";
+import ConsentBanner from "./components/ConsentBanner.jsx";
 import { useReveal, useRoute } from "./hooks.js";
 import { CONTACT } from "./data.js";
 
@@ -14,6 +16,8 @@ const PAGES = {
   "/impressum": { component: Impressum, title: "Impressum – Team Alpha Bar" },
   "/datenschutz": { component: Datenschutz, title: "Datenschutzerklärung – Team Alpha Bar" },
 };
+PAGES["/index.html"] = PAGES["/"];
+const NOT_FOUND = { component: NotFound, title: "Seite nicht gefunden – Team Alpha Bar" };
 
 // Event admin lives in the portal (login with portal account, admins only). Render redirects too, see render.yaml.
 const ADMIN_PATH = "/tabiatenadmin";
@@ -22,7 +26,7 @@ if (window.location.pathname.replace(/\/+$/, "") === ADMIN_PATH) window.location
 export default function App() {
   const router = useRoute();
   const path = router.path.replace(/\/+$/, "") || "/";
-  const page = PAGES[path] ?? PAGES["/"];
+  const page = PAGES[path] ?? NOT_FOUND;
   const Page = page.component;
 
   useReveal(path);
@@ -41,6 +45,7 @@ export default function App() {
       <Page />
       <Footer />
       {path === "/" && <EventToast />}
+      <ConsentBanner />
     </RouterContext.Provider>
   );
 }
