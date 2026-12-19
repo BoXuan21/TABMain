@@ -1,5 +1,6 @@
 import Link from "./Link.jsx";
 import { CONTACT, SOCIAL, PARTNERS } from "../data.js";
+import { openConsent } from "../consent.js";
 
 export default function Footer() {
   return (
@@ -36,6 +37,7 @@ export default function Footer() {
         <p>© {new Date().getFullYear()} Team Alpha Bar Sportverein · One big family</p>
         <p>
           <Link href="/impressum">Impressum</Link> · <Link href="/datenschutz">Datenschutz</Link> ·{" "}
+          <button className="linklike" type="button" onClick={openConsent}>Datenschutz-Einstellungen</button> ·{" "}
           <a href={CONTACT.portal} rel="noopener">Mitglieder-Login</a>
         </p>
       </div>

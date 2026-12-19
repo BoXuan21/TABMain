@@ -18,9 +18,12 @@ services:
       - { type: redirect, source: /tabiatenadmin*, destination: https://portal-teamalphabar.com/tabiatenadmin }
       - { type: redirect, source: /calisthenics-kurse-in-wien*, destination: /#kurs }
       - { type: redirect, source: /mitglied-werden*, destination: /#mitglied }
+      - { type: redirect, source: /events*, destination: /#events }
       - { type: redirect, source: /shows*, destination: /#shows }
-      - { type: redirect, source: /project/*, destination: /#shows }
-      - { type: redirect, source: /team/*, destination: /#team }
+      - { type: redirect, source: /project*, destination: /#shows }
+      - { type: redirect, source: /dt_portfolio*, destination: /#shows }
+      - { type: redirect, source: /team*, destination: /#team }
+      - { type: redirect, source: /dt_team*, destination: /#team }
       - { type: redirect, source: /datenschutzerklaerung*, destination: /datenschutz }
       - { type: redirect, source: /wp-content/uploads/2026/01/Anmeldeformular*, destination: /assets/docs/anmeldeformular.pdf }
       - { type: redirect, source: /wp-content/uploads/2025/03/Team-Alpha-Bar-Showkatalog*, destination: /assets/docs/showkatalog-2025.pdf }
