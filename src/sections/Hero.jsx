@@ -5,40 +5,41 @@ import { PATHS } from "../data.js";
 export default function Hero() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero dark" aria-labelledby="hero-title">
         <Img
           className="hero__img"
           name="hero"
           eager
-          alt="Zwei Athleten von Team Alpha Bar zeigen bei einer Bühnenshow eine akrobatische Hebefigur vor Publikum."
+          alt="Zwei Athleten von Team Alpha Bar bei einer Bühnenshow vor Publikum."
         />
-        <div className="hero__content wrap">
-          <p className="eyebrow">Calisthenics-Verein · Wien</p>
-          <h1 id="hero-title">
-            Dein Körper.<br />Dein Gym.<br /><span className="accent">One big family.</span>
-          </h1>
-          <p className="lead">
-            Wir trainieren gemeinsam – vom ersten Klimmzug bis zur Planche. Kurse für alle Level, Training im
-            eigenen Calisthenics-Gym und Shows, die man nicht vergisst.
-          </p>
-          <div className="actions">
-            <Link className="btn" href="#mitglied">Probetraining anfragen</Link>
-            <Link className="btn btn--ghost" href="#shows">Show buchen</Link>
+        <div className="hero__inner wrap">
+          {/* "Text single line" wordmark from the brand kit */}
+          <img className="hero__word" src="/assets/img/wordmark-thin.png" alt="Team Alpha Bar" width="2800" height="263" />
+          <div className="hero__row">
+            <div>
+              <h1 id="hero-title">Calisthenics-Verein in Wien</h1>
+              <p>Training mit dem eigenen Körpergewicht, vom ersten Klimmzug bis zur Planche. Kurse, ein eigenes Gym und Shows. One big family.</p>
+            </div>
+            <div className="actions">
+              <Link className="btn" href="#mitglied">Probetraining</Link>
+              <Link className="btn btn--line" href="#shows">Show buchen</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="paths wrap" aria-labelledby="paths-title">
-        <h2 id="paths-title" className="sr-only">Was möchtest du tun?</h2>
-        {PATHS.map((p, i) => (
-          <Link className="path" href={p.href} key={p.href}>
-            <span className="path__num">{String(i + 1).padStart(2, "0")}</span>
-            <span className="path__title">{p.title}</span>
-            <span className="path__text">{p.text}</span>
-            <span className="path__arrow" aria-hidden="true">→</span>
-          </Link>
-        ))}
-      </section>
+      <nav className="paths light" aria-label="Direkt zu">
+        <ul className="wrap" role="list">
+          {PATHS.map((p) => (
+            <li key={p.href}>
+              <Link href={p.href}>
+                <strong>{p.title} <span aria-hidden="true">→</span></strong>
+                <small>{p.text}</small>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </>
   );
 }

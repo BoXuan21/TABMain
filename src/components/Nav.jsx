@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link, { useRouter } from "./Link.jsx";
 import { NAV, CONTACT } from "../data.js";
-import { useActiveSection, useScrolled } from "../hooks.js";
+import { useActiveSection } from "../hooks.js";
 
 const IDS = NAV.map((n) => n.id);
 
 export default function Nav() {
   const { path } = useRouter();
   const isHome = path === "/";
-  const scrolled = useScrolled();
   const active = useActiveSection(IDS, isHome);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
@@ -22,15 +21,14 @@ export default function Nav() {
 
   useEffect(() => setOpen(false), [path]);
 
-  const cls = ["nav", scrolled || !isHome ? "is-scrolled" : "", open ? "is-open" : ""].join(" ").trim();
   const href = (id) => (isHome ? `#${id}` : `/#${id}`);
 
   return (
-    <header className={cls} id="top">
+    <header className={`nav dark${open ? " is-open" : ""}`} id="top">
       <div className="nav__inner wrap">
-        <Link className="brand" href="/" aria-label="Team Alpha Bar – zur Startseite">
-          <img src="/assets/img/helmet.png" alt="" width="32" height="32" />
-          <span className="brand__word">Team Alpha Bar</span>
+        <Link className="brand" href="/" aria-label="Team Alpha Bar – Startseite">
+          <img className="brand__helmet" src="/assets/img/helmet.png" alt="" width="28" height="28" />
+          <img className="brand__word" src="/assets/img/wordmark.png" alt="" width="168" height="16" />
         </Link>
         <button
           ref={toggleRef}
@@ -40,8 +38,7 @@ export default function Nav() {
           aria-controls="menu"
           onClick={() => setOpen((o) => !o)}
         >
-          <span className="sr-only">{open ? "Menü schließen" : "Menü öffnen"}</span>
-          <span className="nav__bars" aria-hidden="true" />
+          {open ? "Schließen" : "Menü"}
         </button>
         <nav className="nav__menu" id="menu" aria-label="Hauptnavigation">
           <ul>
@@ -57,7 +54,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <a className="btn btn--sm btn--ghost" href={CONTACT.portal} rel="noopener">Login</a>
+          <a className="btn btn--line btn--sm" href={CONTACT.portal} rel="noopener">Login</a>
         </nav>
       </div>
     </header>

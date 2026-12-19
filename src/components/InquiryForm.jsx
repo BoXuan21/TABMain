@@ -77,7 +77,7 @@ export default function InquiryForm({ to, subject, title, hideTitle, hint, fine,
   }
 
   return (
-    <form ref={formRef} className="card form reveal" onSubmit={submit} noValidate aria-labelledby={id("title")}>
+    <form ref={formRef} className="form" onSubmit={submit} noValidate aria-labelledby={id("title")}>
       <h3 id={id("title")} className={hideTitle ? "sr-only" : undefined}>{title}</h3>
       {hint && <p className="form__hint">{hint}</p>}
       {blocks}

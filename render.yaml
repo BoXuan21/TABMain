@@ -1,0 +1,57 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Static site built with Vite. Connect the repo in Render → "New → Blueprint".
+services:
+  - type: web
+    name: teamalphabar
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Instagram: long-lived token of @team_alpha_bar (see README). Entered in the dashboard, never in git.
+      - key: INSTAGRAM_TOKEN
+        sync: false
+      # Optional, so a refreshed token can be saved back automatically (Account Settings → API Keys).
+      - key: RENDER_API_KEY
+        sync: false
+      - key: RENDER_SERVICE_ID
+        sync: false
+    # Single-page app: unknown paths (e.g. /impressum) are served by index.html.
+    # Render applies rewrites only when no real file exists at the path.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      # Vite's hashed JS/CSS and our images/fonts
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+
+  # Rebuilds the site once a day so the newest Instagram post is always shown
+  # and the Instagram token gets refreshed. Calls the static site's Deploy Hook
+  # (Static site → Settings → Deploy Hook → copy URL into DEPLOY_HOOK_URL).
+  - type: cron
+    name: teamalphabar-daily-rebuild
+    runtime: node
+    schedule: "0 5 * * *" # every day 05:00 UTC
+    buildCommand: "true"
+    startCommand: >-
+      node -e "fetch(process.env.DEPLOY_HOOK_URL,{method:'POST'}).then(r=>{console.log('deploy hook',r.status);if(!r.ok)process.exit(1)})"
+    envVars:
+      - key: DEPLOY_HOOK_URL
+        sync: false

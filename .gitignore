@@ -1,2 +1,7 @@
 node_modules/
 dist/
+# original photos / PDFs (source material, optimized copies live in public/assets)
+files/
+# generated at build time by scripts/fetch-instagram.mjs
+src/generated/
+public/assets/img/ig/

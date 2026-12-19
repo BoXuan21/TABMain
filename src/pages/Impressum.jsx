@@ -1,4 +1,4 @@
-import { CONTACT } from "../data.js";
+import { CONTACT, INSTAGRAM_AUTOLOAD } from "../data.js";
 
 const IMPRINT = [
   ["Verein", "Team Alpha Bar Sportverein"],
@@ -15,14 +15,13 @@ const mail = <a href={`mailto:${CONTACT.office}`}>{CONTACT.office}</a>;
 
 export default function Impressum() {
   return (
-    <main id="main" className="legal">
+    <main id="main" className="legal dark">
       <div className="wrap">
-        <p className="eyebrow">Rechtliches</p>
         <h1>Impressum</h1>
         <p>Informationen gemäß § 5 ECG, § 14 UGB, § 63 GewO und Offenlegungspflicht gemäß § 25 MedienG.</p>
-        <dl>
+        <dl className="rows">
           {IMPRINT.map(([k, v]) => (
-            <div key={k} style={{ display: "contents" }}><dt>{k}</dt><dd>{v}</dd></div>
+            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>
 
@@ -44,7 +43,7 @@ export default function Impressum() {
 
         <h3>Keine Cookies, kein Tracking</h3>
         <p>
-          Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Tools. Schriftarten werden
+          Diese Website setzt selbst keine Cookies und verwendet keine Analyse- oder Tracking-Tools (zu eingebetteten Instagram-Inhalten siehe unten). Schriftarten werden
           lokal von unserem Server geladen; es werden dabei keine Daten an Dritte (z. B. Google) übertragen.
         </p>
 
@@ -63,6 +62,25 @@ export default function Impressum() {
           Die Daten werden gelöscht, sobald sie dafür nicht mehr benötigt werden, sofern keine gesetzlichen
           Aufbewahrungspflichten bestehen.
         </p>
+
+        <h3>YouTube- und Instagram-Inhalte</h3>
+        {INSTAGRAM_AUTOLOAD ? (
+          <p>
+            Auf der Startseite binden wir Beiträge unseres Instagram-Kontos ein. Beim Aufruf der Seite werden dafür
+            Inhalte direkt von Instagram (Meta Platforms Ireland Limited) geladen; dabei werden Daten wie Ihre
+            IP-Adresse an Meta übertragen und ggf. Cookies gesetzt. YouTube-Videos werden erst geladen, wenn Sie sie
+            anklicken (Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO); danach werden Daten an YouTube (Google Ireland
+            Limited, über youtube-nocookie.com) übertragen. Es gelten die Datenschutzbestimmungen der Anbieter.
+          </p>
+        ) : (
+          <p>
+            Auf der Startseite zeigen wir Videos von YouTube und Beiträge von Instagram. Diese werden erst geladen,
+            wenn Sie sie anklicken (Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO). Bis dahin werden keine Daten an
+            die Anbieter übertragen; die Vorschaubilder liegen auf unserem eigenen Server. Nach dem Klick werden Daten
+            wie Ihre IP-Adresse an YouTube (Google Ireland Limited, über youtube-nocookie.com) bzw. Instagram (Meta
+            Platforms Ireland Limited) übertragen. Es gelten deren Datenschutzbestimmungen.
+          </p>
+        )}
 
         <h3>Externe Links</h3>
         <p>

@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "instagram": "node scripts/fetch-instagram.mjs",
+    "predev": "npm run instagram",
     "dev": "vite",
+    "prebuild": "npm run instagram",
     "build": "vite build",
     "preview": "vite preview"
   },

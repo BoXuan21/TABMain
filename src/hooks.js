@@ -31,26 +31,6 @@ export function useRoute() {
   return { path, navigate };
 }
 
-/** Fades in every .reveal element as it scrolls into view. Re-runs per page. */
-export function useReveal(key) {
-  useEffect(() => {
-    const els = document.querySelectorAll(".reveal:not(.is-in)");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-in"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-      }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [key]);
-}
-
 /** Returns the id of the section currently in the middle of the viewport. */
 export function useActiveSection(ids, enabled) {
   const [active, setActive] = useState(null);
@@ -64,16 +44,4 @@ export function useActiveSection(ids, enabled) {
     return () => io.disconnect();
   }, [ids, enabled]);
   return enabled ? active : null;
-}
-
-/** True once the page is scrolled past a small threshold. */
-export function useScrolled(threshold = 24) {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > threshold);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, [threshold]);
-  return scrolled;
 }

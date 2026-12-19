@@ -16,30 +16,28 @@ const FIELDS = [
 
 export default function Membership() {
   return (
-    <section className="section" id="mitglied" aria-labelledby="mitglied-title">
+    <section className="section dark" id="mitglied" aria-labelledby="mitglied-title">
       <div className="wrap split">
-        <div className="split__text">
-          <header className="reveal">
-            <p className="eyebrow">Mitglied werden</p>
-            <h2 id="mitglied-title">Werde Teil unserer Familie.</h2>
-            <p className="lead">
-              Bei uns bist du willkommen, so wie du bist. Wir wachsen gemeinsam – im Training und als Verein.
-            </p>
-          </header>
+        <div>
+          <h2 id="mitglied-title">Mitglied werden</h2>
+          <p>
+            TAB ist ein Verein und funktioniert wie eine große Familie. Du bist willkommen, so wie du bist, egal ob du
+            gerade anfängst oder schon lange trainierst.
+          </p>
 
-          <ul className="benefits reveal" role="list">
+          <ul className="benefits" role="list">
             {BENEFITS.map((b) => <li key={b}>{b}</li>)}
           </ul>
 
-          <Steps items={MEMBER_STEPS} label="In 3 Schritten Mitglied werden" />
+          <Steps items={MEMBER_STEPS} label="In drei Schritten Mitglied werden" />
 
-          <figure className="split__media reveal">
+          <figure>
             <Img
               name="family"
-              sizes="(min-width: 900px) 45vw, 100vw"
+              sizes="(min-width: 980px) 50vw, 100vw"
               w={900}
               h={600}
-              alt="Gruppenfoto der Team-Alpha-Bar-Mitglieder im Calisthenics-Gym."
+              alt="Gruppenfoto der Mitglieder im Calisthenics-Gym."
             />
           </figure>
         </div>
@@ -48,8 +46,8 @@ export default function Membership() {
           to={CONTACT.office}
           subject="Anfrage Probetraining"
           title="Probetraining anfragen"
-          hint="Unverbindlich. Felder mit * sind Pflicht."
-          fine="Öffnet dein E-Mail-Programm mit der vorausgefüllten Anfrage. Erste Fragen beantworten dir gerne Vahan & Cem."
+          hint="Unverbindlich. Pflichtfelder sind mit * markiert."
+          fine="Beim Absenden öffnet sich dein E-Mail-Programm mit der fertigen Nachricht. Bei Fragen helfen dir Vahan und Cem."
           fields={FIELDS}
         />
       </div>

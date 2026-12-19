@@ -3,19 +3,18 @@ import { CONTACT, COURSE_FACTS, COURSE_STEPS, PRICES } from "../data.js";
 
 export default function Course() {
   return (
-    <section className="section section--alt" id="kurs" aria-labelledby="kurs-title">
+    <section className="section light" id="kurs" aria-labelledby="kurs-title">
       <div className="wrap">
-        <header className="section__head reveal">
-          <p className="eyebrow">Calisthenics-Kurs in Wien</p>
-          <h2 id="kurs-title">Lerne die Skills, die du auf Instagram siehst.</h2>
-          <p className="lead">
-            Wöchentlich, unter professioneller Betreuung, in kleinen Gruppen. Push- und Pull-Progressionen, Skills wie
-            Handstand und Backlever – angepasst an dein Level. Einstieg jederzeit möglich.
+        <header className="head">
+          <h2 id="kurs-title">Calisthenics-Kurs</h2>
+          <p>
+            Jeden Samstag in unserem Gym in der Huglgasse. Kleine Gruppen, qualifizierte Trainer, und jeden Monat
+            ein bis zwei Skills im Fokus, zum Beispiel Handstand oder Backlever. Du kannst jederzeit einsteigen.
           </p>
         </header>
 
         <div className="course">
-          <dl className="facts reveal">
+          <dl className="rows">
             {COURSE_FACTS.map((f) => (
               <div key={f.label}>
                 <dt>{f.label}</dt>
@@ -24,25 +23,26 @@ export default function Course() {
             ))}
           </dl>
 
-          <div className="prices">
-            {PRICES.map((p) => (
-              <article className="price reveal" key={p.title}>
-                <h3>{p.title}</h3>
-                <p className="price__amount"><span>€</span>{p.amount}</p>
-                <p className="price__meta">{p.meta}</p>
-                <p className="price__trial">{p.trial}</p>
-                <a className={`btn btn--block${p.featured ? "" : " btn--ghost"}`} href={CONTACT.portal} rel="noopener">
-                  Jetzt anmelden
-                </a>
-              </article>
-            ))}
+          <div>
+            <div className="prices">
+              {PRICES.map((p) => (
+                <div className="price" key={p.title}>
+                  <span className="label">{p.title}</span>
+                  <p className="price__amount">{p.amount}<small>€</small></p>
+                  <p>10 Einheiten, 5 Monate gültig</p>
+                  <p>Probetraining {p.trial} €</p>
+                </div>
+              ))}
+            </div>
+            <div className="course__cta">
+              <a className="btn btn--block" href={CONTACT.portal} rel="noopener">Im Portal anmelden</a>
+            </div>
           </div>
         </div>
 
-        <Steps items={COURSE_STEPS} inline label="So meldest du dich an" />
+        <Steps items={COURSE_STEPS} row label="Anmeldung in drei Schritten" />
         <p className="note">
-          Fragen zum Kurs? <a href={`mailto:${CONTACT.course}`}>{CONTACT.course}</a> · Tipp: Als Mitglied zahlst du
-          weniger als die Hälfte.
+          Fragen zum Kurs: <a href={`mailto:${CONTACT.course}`}>{CONTACT.course}</a>
         </p>
       </div>
     </section>

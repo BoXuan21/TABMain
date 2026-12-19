@@ -4,10 +4,10 @@ import Footer from "./components/Footer.jsx";
 import { RouterContext } from "./components/Link.jsx";
 import Home from "./pages/Home.jsx";
 import Impressum from "./pages/Impressum.jsx";
-import { useReveal, useRoute } from "./hooks.js";
+import { useRoute } from "./hooks.js";
 
 const PAGES = {
-  "/": { component: Home, title: "Team Alpha Bar – Calisthenics in Wien | Kurse, Verein & Shows" },
+  "/": { component: Home, title: "Team Alpha Bar – Calisthenics in Wien | Kurs, Verein & Shows" },
   "/impressum": { component: Impressum, title: "Impressum & Datenschutz – Team Alpha Bar" },
 };
 
@@ -17,7 +17,6 @@ export default function App() {
   const page = PAGES[path] ?? PAGES["/"];
   const Page = page.component;
 
-  useReveal(path);
   useEffect(() => { document.title = page.title; }, [page]);
 
   // deep links like /#kurs: content renders after the browser's own hash jump
