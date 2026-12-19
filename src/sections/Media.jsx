@@ -1,24 +1,14 @@
 import { useState } from "react";
 import { INSTAGRAM, INSTAGRAM_AUTOLOAD, SOCIAL, VIDEOS } from "../data.js";
-import live from "../generated/instagram.json";
+import Post, { parsePost } from "../components/InstaPost.jsx";
 
 const ig = SOCIAL.find((s) => s.label === "Instagram").href;
 const yt = SOCIAL.find((s) => s.label === "YouTube").href;
 
-/* YouTube loads on click only. Instagram loads on click unless INSTAGRAM_AUTOLOAD is true. */
+/* YouTube loads on click only. Instagram: see components/InstaPost.jsx. */
 
-/** "https://www.instagram.com/reel/ABC/" -> { code: "ABC", type: "Reel", permalink } */
-function parsePost(url) {
-  const m = url.match(/instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)/);
-  if (!m) return null;
-  return { code: m[2], type: m[1] === "p" ? "Beitrag" : "Reel", permalink: url };
-}
-
-// Newest posts fetched at build time (scripts/fetch-instagram.mjs); manual list as fallback.
-const POSTS = live.posts.length ? live.posts : INSTAGRAM.map(parsePost).filter(Boolean);
-
-const fmtDate = (iso) =>
-  iso ? new Date(iso).toLocaleDateString("de-AT", { day: "numeric", month: "long", year: "numeric" }) : null;
+// Links from data.js, newest first
+const POSTS = INSTAGRAM.map(parsePost).filter(Boolean);
 
 function Video({ id, title }) {
   const [play, setPlay] = useState(false);
@@ -40,36 +30,6 @@ function Video({ id, title }) {
         )}
       </div>
       <h3>{title}</h3>
-    </article>
-  );
-}
-
-function Post({ code, type, permalink, caption, date, image, main = false }) {
-  const [load, setLoad] = useState(INSTAGRAM_AUTOLOAD);
-  const label = main ? (type === "Reel" ? "Neuestes Reel" : "Neuester Beitrag") : `Instagram · ${type}`;
-  return (
-    <article className={`post${main ? " post--main" : ""}${image ? " post--img" : ""}`}>
-      {load ? (
-        <iframe src={`https://www.instagram.com/p/${code}/embed/`} title={`Instagram-${type} von Team Alpha Bar`} loading="lazy" />
-      ) : (
-        <div className="post__ph">
-          {image ? (
-            <img className="post__cover" src={image} alt="" loading="lazy" />
-          ) : (
-            <img className="post__logo" src="/assets/img/helmet.png" alt="" width="44" height="44" />
-          )}
-          <div className="post__body">
-            <span className="label">{label}{date && ` · ${fmtDate(date)}`}</span>
-            <p>{caption || "@team_alpha_bar"}</p>
-            <div className="actions">
-              <button className={`btn btn--sm${main ? "" : " btn--line"}`} type="button" onClick={() => setLoad(true)}>
-                {type === "Reel" ? "Reel abspielen" : "Beitrag laden"}
-              </button>
-              {main && <a className="btn btn--sm btn--line" href={permalink} rel="noopener">Auf Instagram öffnen</a>}
-            </div>
-          </div>
-        </div>
-      )}
     </article>
   );
 }

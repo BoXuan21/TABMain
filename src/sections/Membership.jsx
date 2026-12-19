@@ -1,10 +1,10 @@
 import Img from "../components/Img.jsx";
 import InquiryForm from "../components/InquiryForm.jsx";
 import Steps from "../components/Steps.jsx";
-import { BENEFITS, CONTACT, MEMBER_STEPS, SECTIONS } from "../data.js";
+import CountUp from "../components/CountUp.jsx";
+import { BENEFITS, CONTACT, MEMBER_FORM, MEMBER_STEPS, MEMBERSHIP } from "../data.js";
 
 const FIELDS = [
-  { name: "Sektion", label: "Sektion", required: true, options: SECTIONS },
   { name: "Vorname", label: "Vorname", required: true, autoComplete: "given-name", half: true },
   { name: "Nachname", label: "Nachname", required: true, autoComplete: "family-name", half: true },
   { name: "E-Mail", label: "E-Mail", type: "email", required: true, autoComplete: "email" },
@@ -25,19 +25,27 @@ export default function Membership() {
             gerade anfängst oder schon lange trainierst.
           </p>
 
+          <div className="member-price">
+            <span className="label">Mitgliedsbeitrag</span>
+            <p className="price__amount"><CountUp to={MEMBERSHIP.price} /><small>€ / {MEMBERSHIP.period}</small></p>
+          </div>
+
           <ul className="benefits" role="list">
             {BENEFITS.map((b) => <li key={b}>{b}</li>)}
           </ul>
 
           <Steps items={MEMBER_STEPS} label="In drei Schritten Mitglied werden" />
+          <a className="btn btn--line member__form" href={MEMBER_FORM} download>
+            Anmeldeformular <span className="muted-inline">PDF, 160 KB</span>
+          </a>
 
           <figure>
             <Img
-              name="family"
+              name="hero"
               sizes="(min-width: 980px) 50vw, 100vw"
               w={900}
               h={600}
-              alt="Gruppenfoto der Mitglieder im Calisthenics-Gym."
+              alt="Zwei Athleten von Team Alpha Bar bei einer Bühnenshow vor Publikum."
             />
           </figure>
         </div>

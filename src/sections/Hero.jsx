@@ -1,5 +1,6 @@
 import Img from "../components/Img.jsx";
 import Link from "../components/Link.jsx";
+import Marquee from "../components/Marquee.jsx";
 import { PATHS } from "../data.js";
 
 export default function Hero() {
@@ -8,9 +9,9 @@ export default function Hero() {
       <section className="hero dark" aria-labelledby="hero-title">
         <Img
           className="hero__img"
-          name="hero"
+          name="family"
           eager
-          alt="Zwei Athleten von Team Alpha Bar bei einer Bühnenshow vor Publikum."
+          alt="Gruppenfoto der Team-Alpha-Bar-Familie im Calisthenics-Gym."
         />
         <div className="hero__inner wrap">
           {/* "Text single line" wordmark from the brand kit */}
@@ -40,6 +41,8 @@ export default function Hero() {
           ))}
         </ul>
       </nav>
+
+      <Marquee />
     </>
   );
 }

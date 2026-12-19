@@ -15,7 +15,81 @@
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/img/hero-lg.webp" as="image" imagesrcset="/assets/img/hero-sm.webp 900w, /assets/img/hero-lg.webp 1800w" imagesizes="100vw">
+  <link rel="preload" href="/assets/img/family-lg.webp" as="image" imagesrcset="/assets/img/family-sm.webp 900w, /assets/img/family-lg.webp 1800w" imagesizes="100vw">
+  <link rel="preload" href="/assets/img/badge.png" as="image">
+  <style>
+    /* Critical styles, inline so they work before the app's CSS/JS has loaded (no flash of an unstyled logo). */
+    html, body { background: #0c0c0c; margin: 0; }
+    .intro-screen { display: none; }
+    .is-intro body { overflow: hidden; }
+    .is-intro .intro-screen {
+      position: fixed; inset: 0; z-index: 1000; background: #0c0c0c;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; overflow: hidden;
+    }
+    .is-intro-out .intro-screen { animation: intro-exit 1s cubic-bezier(.77, 0, .18, 1) forwards; }
+    .intro-stage { position: relative; display: grid; place-items: center; }
+    .intro-logo {
+      width: 132px; height: 132px; display: block; opacity: 0;
+      filter: drop-shadow(0 0 18px rgba(255, 255, 255, .18));
+      animation: intro-stamp .55s cubic-bezier(.5, 0, .2, 1.4) .2s forwards;
+    }
+    .intro-ring {
+      position: absolute; width: 132px; height: 132px; border-radius: 50%; border: 2px solid #fff;
+      opacity: 0; animation: intro-ring 1.1s ease-out .62s;
+    }
+    .intro-word {
+      display: block; width: min(300px, 70vw); height: auto; clip-path: inset(0 100% 0 0);
+      animation: intro-wipe .9s cubic-bezier(.65, 0, .35, 1) .85s forwards;
+    }
+    .intro-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #fff;
+      transform: scaleX(0); transform-origin: 0 50%;
+      animation: intro-bar 1.9s cubic-bezier(.65, 0, .35, 1) .2s forwards;
+    }
+    @keyframes intro-stamp { from { opacity: 0; transform: scale(1.8); } to { opacity: 1; transform: none; } }
+    @keyframes intro-ring { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(2.4); } }
+    @keyframes intro-wipe { to { clip-path: inset(0 0 0 0); } }
+    @keyframes intro-bar { to { transform: scaleX(1); } }
+    @keyframes intro-exit {
+      to { transform: translateY(-100%); border-bottom-left-radius: 50% 12vh; border-bottom-right-radius: 50% 12vh; }
+    }
+    @media (prefers-reduced-motion: reduce) { .intro-screen { display: none !important; } }
+  </style>
+  <script>
+    // Intro with the logo, same as the portal: once per visit, not on reload/back, not with "reduce motion".
+    // Runs blocking in <head> so the class is set before the first paint (no flash of the page).
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("js");
+      let fromSite = false;
+      try { fromSite = Boolean(document.referrer) && new URL(document.referrer).origin === location.origin; } catch {}
+      const nav = performance.getEntriesByType?.("navigation")[0]?.type;
+      if (fromSite || nav === "reload" || nav === "back_forward") return;
+      try {
+        if (sessionStorage.getItem("tab-intro")) return;
+        sessionStorage.setItem("tab-intro", "1");
+      } catch { return; }
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      root.classList.add("is-intro");
+      // The curtain only lifts once the animation has run AND the app has rendered (main.jsx calls
+      // window.__tabReady), so there is never an empty page behind it, even on a slow first start.
+      let barDone = false, appReady = false;
+      const timers = [];
+      const leave = () => root.classList.contains("is-intro") && root.classList.add("is-intro-out");
+      const done = () => { timers.forEach(clearTimeout); root.classList.remove("is-intro", "is-intro-out"); };
+      const tryLeave = () => barDone && appReady && leave();
+      window.__tabReady = () => { appReady = true; tryLeave(); };
+      document.addEventListener("animationend", (e) => {
+        if (e.animationName === "intro-bar") { barDone = true; tryLeave(); }
+        if (e.animationName === "intro-exit") done();
+      });
+      addEventListener("pointerdown", leave, { once: true });
+      addEventListener("keydown", leave, { once: true });
+      addEventListener("pageshow", (e) => e.persisted && done());
+      timers.push(setTimeout(leave, 8000), setTimeout(done, 9500)); // safety net: never block the page longer
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,6 +104,14 @@
   </script>
 </head>
 <body>
+  <div class="intro-screen" aria-hidden="true">
+    <div class="intro-stage">
+      <span class="intro-ring"></span>
+      <img class="intro-logo" src="/assets/img/badge.png" alt="" width="132" height="132">
+    </div>
+    <img class="intro-word" src="/assets/img/wordmark.png" alt="" width="300" height="29">
+    <div class="intro-bar"></div>
+  </div>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

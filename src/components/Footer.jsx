@@ -35,7 +35,7 @@ export default function Footer() {
       <div className="wrap footer__bottom">
         <p>© {new Date().getFullYear()} Team Alpha Bar Sportverein · One big family</p>
         <p>
-          <Link href="/impressum">Impressum &amp; Datenschutz</Link> ·{" "}
+          <Link href="/impressum">Impressum</Link> · <Link href="/datenschutz">Datenschutz</Link> ·{" "}
           <a href={CONTACT.portal} rel="noopener">Mitglieder-Login</a>
         </p>
       </div>

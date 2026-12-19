@@ -10,17 +10,20 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "20"
-      # Instagram: long-lived token of @team_alpha_bar (see README). Entered in the dashboard, never in git.
-      - key: INSTAGRAM_TOKEN
-        sync: false
-      # Optional, so a refreshed token can be saved back automatically (Account Settings → API Keys).
-      - key: RENDER_API_KEY
-        sync: false
-      - key: RENDER_SERVICE_ID
-        sync: false
-    # Single-page app: unknown paths (e.g. /impressum) are served by index.html.
-    # Render applies rewrites only when no real file exists at the path.
+    # Old WordPress addresses (Google, shared links) go to the matching place on the new site.
+    # Then single-page app: unknown paths (e.g. /impressum) are served by index.html.
+    # Render applies rewrites only when no real file exists at the path; rules run top to bottom.
     routes:
+      # Event admin: in the portal (login with portal account, admins only) – it writes src/events.json
+      - { type: redirect, source: /tabiatenadmin*, destination: https://portal-teamalphabar.com/tabiatenadmin }
+      - { type: redirect, source: /calisthenics-kurse-in-wien*, destination: /#kurs }
+      - { type: redirect, source: /mitglied-werden*, destination: /#mitglied }
+      - { type: redirect, source: /shows*, destination: /#shows }
+      - { type: redirect, source: /project/*, destination: /#shows }
+      - { type: redirect, source: /team/*, destination: /#team }
+      - { type: redirect, source: /datenschutzerklaerung*, destination: /datenschutz }
+      - { type: redirect, source: /wp-content/uploads/2026/01/Anmeldeformular*, destination: /assets/docs/anmeldeformular.pdf }
+      - { type: redirect, source: /wp-content/uploads/2025/03/Team-Alpha-Bar-Showkatalog*, destination: /assets/docs/showkatalog-2025.pdf }
       - type: rewrite
         source: /*
         destination: /index.html
@@ -41,17 +44,3 @@ services:
       - path: /*
         name: Permissions-Policy
         value: camera=(), microphone=(), geolocation=()
-
-  # Rebuilds the site once a day so the newest Instagram post is always shown
-  # and the Instagram token gets refreshed. Calls the static site's Deploy Hook
-  # (Static site → Settings → Deploy Hook → copy URL into DEPLOY_HOOK_URL).
-  - type: cron
-    name: teamalphabar-daily-rebuild
-    runtime: node
-    schedule: "0 5 * * *" # every day 05:00 UTC
-    buildCommand: "true"
-    startCommand: >-
-      node -e "fetch(process.env.DEPLOY_HOOK_URL,{method:'POST'}).then(r=>{console.log('deploy hook',r.status);if(!r.ok)process.exit(1)})"
-    envVars:
-      - key: DEPLOY_HOOK_URL
-        sync: false

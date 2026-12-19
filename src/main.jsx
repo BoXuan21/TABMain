@@ -8,3 +8,6 @@ createRoot(document.getElementById("root")).render(
     <App />
   </StrictMode>
 );
+
+// Tell the intro (index.html) that the page is rendered and the curtain may lift.
+requestAnimationFrame(() => window.__tabReady?.());

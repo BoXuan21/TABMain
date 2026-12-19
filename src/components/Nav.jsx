@@ -54,7 +54,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <a className="btn btn--line btn--sm" href={CONTACT.portal} rel="noopener">Login</a>
+          <a className="btn btn--line btn--sm" href={CONTACT.portal} rel="noopener">Portal-Login</a>
         </nav>
       </div>
     </header>
