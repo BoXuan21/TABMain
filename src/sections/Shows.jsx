@@ -36,7 +36,7 @@ export default function Shows() {
           <div>
             <h3>Show anfragen</h3>
             <p>Schreib uns kurz, was du vorhast. Wir melden uns mit einem Vorschlag.</p>
-            <a className="btn btn--line" href={SHOW_CATALOG} download>Showkatalog 2025 (PDF)</a>
+            <a className="btn btn--line" href={SHOW_CATALOG} download>Showkatalog 2025 <span className="muted-inline">PDF, 5 MB</span></a>
           </div>
           <InquiryForm to={CONTACT.office} subject="Show-Anfrage" title="Show-Anfrage" hideTitle fields={FIELDS} />
         </div>

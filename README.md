@@ -10,34 +10,42 @@ npm run build    # fertige Seite in dist/
 
 Alle Inhalte (Preise, Team, Shows, Videos, Links) stehen in [`src/data.js`](src/data.js).
 
-## Instagram: neuester Post automatisch
+## Events eintragen
 
-Bei jedem Build holt [`scripts/fetch-instagram.mjs`](scripts/fetch-instagram.mjs) die 4 neuesten Posts von
-@team_alpha_bar über die offizielle Instagram-API. Der neueste wird groß angezeigt. Die Vorschaubilder werden auf
-unseren eigenen Server kopiert, daher lädt beim Seitenaufruf nichts von Instagram (DSGVO). Ein Render-Cronjob baut
-die Seite jeden Tag neu.
+**Normal: über das Portal.** [teamalphabar.com/tabiatenadmin](https://teamalphabar.com/tabiatenadmin) öffnen (leitet zu
+*Portal → Trainer → Website-Events*), mit dem Portal-Konto anmelden – nur Admins haben Zugriff. Dort Instagram-Post
+verlinken (in Instagram beim Post: ··· → Link kopieren), Titel, Datum und Beschreibung eintragen, speichern.
 
-Ohne Token oder wenn die API nicht erreichbar ist, nimmt die Seite die Links aus `INSTAGRAM` in `src/data.js`.
-Der Build schlägt dabei nie fehl.
+Das Portal schreibt die Events in [`src/events.json`](src/events.json) in diesem Repo (ein Commit pro Änderung).
+Render baut die Seite danach automatisch neu, nach 1–2 Minuten ist das Event online. Die Website selbst fragt das
+Portal nie – ist es mal offline, bleiben die Events trotzdem sichtbar. Weil das Portal hier Commits macht: vor eigenen
+Änderungen `git pull`.
 
-### Einmalig einrichten
+Auf der Seite: vergangene Events verschwinden von selbst, ein verlinkter Instagram-Post wird beim Event angezeigt,
+andere Links als Button „Mehr Infos“. Das nächste Event in den kommenden 45 Tagen erscheint zusätzlich als kleiner
+Hinweis unten links.
 
-1. **Instagram-Konto auf „Professionell“ umstellen** (Business oder Creator): in der Instagram-App unter
-   Einstellungen → Kontotyp und Tools.
-2. **Meta-App anlegen** auf [developers.facebook.com](https://developers.facebook.com/apps): neue App,
-   Anwendungsfall „Instagram API“, dann „API-Einrichtung mit Instagram-Login“.
-3. Dort das Konto **@team_alpha_bar hinzufügen** und **„Token generieren“**. Das ist ein Langzeit-Token (60 Tage);
-   das Build-Skript verlängert ihn bei jedem Build automatisch.
-4. **In Render** (Blueprint aus `render.yaml`):
-   - Static Site `teamalphabar` → Environment → `INSTAGRAM_TOKEN` = der Token.
-   - Optional, empfohlen: `RENDER_API_KEY` (Account Settings → API Keys) und `RENDER_SERVICE_ID` (die `srv-…`-ID
-     der Static Site). Falls Instagram beim Verlängern einen neuen Token ausgibt, wird er damit automatisch
-     gespeichert.
-   - Static Site → Settings → **Deploy Hook** kopieren → beim Cronjob `teamalphabar-daily-rebuild` als
-     `DEPLOY_HOOK_URL` eintragen.
-5. Einmal manuell deployen. Im Build-Log steht dann z. B. `[instagram] 4 posts saved, newest from …`.
+**Einrichtung (einmalig):** bei GitHub einen *Fine-grained personal access token* anlegen – nur für dieses Repo,
+Berechtigung *Contents: Read and write* – und beim Portal auf Render als `WEBSITE_GITHUB_TOKEN` eintragen. Nie ins
+Repo oder in einen Chat kopieren. Läuft er ab, meldet die Admin-Seite „Kein Zugriff auf das Website-Repo“.
 
-Lokal testen: `INSTAGRAM_TOKEN=… npm run dev`.
+**Notfalls von Hand:** `src/events.json` auf GitHub im Browser bearbeiten. Nur `title` und `date` sind Pflicht:
 
-> Cronjobs kosten bei Render eine kleine Gebühr. Wenn der Token einmal über 60 Tage nicht verlängert wird
-> (z. B. weil keine Builds liefen), muss in der Meta-App ein neuer generiert werden.
+```json
+[
+  {
+    "title": "Calisthenics Jam",
+    "date": "2027-01-24",
+    "end": "2027-01-25",
+    "time": "18:00",
+    "place": "TAB Gym, Huglgasse 4",
+    "text": "Open Session für alle Level, danach Battles.",
+    "link": "https://www.instagram.com/p/…/"
+  }
+]
+```
+
+## Instagram-Posts
+
+Die Links stehen in `INSTAGRAM` in [`src/data.js`](src/data.js), neuester zuerst (in Instagram: ··· → Link
+kopieren). Der erste wird groß angezeigt.
